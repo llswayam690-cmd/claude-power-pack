@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #100f0d; --paper: #f4efe6; --muted: #9a958c; --line: #2a2824;
+    --amber: #e8b04b; --coral: #e07a5f; --green: #6fb58e; --blue: #7aa7e0; --lilac: #c49be0; --sand: #b8b2a7;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 800px; background: var(--bg); overflow: hidden; }
+  body {
+    font-family: Inter, system-ui, sans-serif; color: var(--paper);
+    background:
+      radial-gradient(900px 500px at 85% 15%, rgba(232,176,75,.10), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(224,122,95,.08), transparent 60%),
+      var(--bg);
+    position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px; opacity: .35;
+    mask-image: radial-gradient(1000px 600px at 30% 50%, #000 30%, transparent 80%);
+  }
+  .wrap { position: relative; display: grid; grid-template-columns: 1fr 640px; gap: 72px; padding: 88px 96px; height: 100%; }
+  .mark { display: flex; align-items: center; gap: 14px; font: 500 22px/1 "JetBrains Mono", monospace; color: var(--muted); letter-spacing: .02em; }
+  .mark i { width: 18px; height: 18px; background: var(--amber); transform: rotate(45deg); border-radius: 3px; display: block; }
+  h1 { font: 400 112px/0.98 "Instrument Serif", serif; letter-spacing: -0.02em; margin-top: 64px; }
+  h1 em { font-style: italic; color: var(--amber); }
+  p.sub { margin-top: 36px; font-size: 26px; line-height: 1.45; color: #cfc9be; max-width: 620px; }
+  .chips { position: absolute; left: 96px; bottom: 80px; display: flex; gap: 12px; }
+  .chip { font: 500 17px/1 "JetBrains Mono", monospace; padding: 11px 16px; border: 1px solid var(--line); border-radius: 999px; color: #d8d2c7; background: rgba(255,255,255,.02); display: flex; gap: 10px; align-items: center; }
+  .chip b { width: 9px; height: 9px; border-radius: 50%; display: block; }
+
+  .term {
+    align-self: center; background: #171613; border: 1px solid #34312c; border-radius: 18px;
+    box-shadow: 0 40px 120px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset; overflow: hidden;
+  }
+  .bar { display: flex; gap: 9px; padding: 18px 20px; border-bottom: 1px solid #2a2824; align-items: center; }
+  .bar span { width: 13px; height: 13px; border-radius: 50%; background: #3a3732; display: block; }
+  .bar small { margin-left: 14px; font: 400 15px/1 "JetBrains Mono", monospace; color: var(--muted); }
+  pre { font: 400 19px/1.75 "JetBrains Mono", monospace; padding: 26px 30px 30px; color: #d8d2c7; }
+  .p { color: var(--amber); } .ok { color: var(--green); } .dim { color: #6f6a62; } .w { color: var(--paper); }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="wrap">
+  <div>
+    <div class="mark"><i></i>claude-power-pack</div>
+    <h1>Nineteen plugins.<br><em>One command.</em></h1>
+    <p class="sub">A curated, commit-pinned starter kit for Claude Code. Design, security, research, writing and workflow, installed straight from their authors.</p>
+  </div>
+  <div class="term">
+    <div class="bar"><span></span><span></span><span></span><small>~/claude-power-pack</small></div>
+<pre><span class="p">$</span> <span class="w">./install.sh</span>
+<span class="dim">  adding marketplace claude-power-pack</span>
+<span class="ok">✓</span> claude-mem        <span class="dim">workflow</span>
+<span class="ok">✓</span> taskmaster        <span class="dim">workflow</span>
+<span class="ok">✓</span> impeccable        <span class="dim">design</span>
+<span class="ok">✓</span> ui-ux-pro-max     <span class="dim">design</span>
+<span class="ok">✓</span> claude-security   <span class="dim">security</span>
+<span class="ok">✓</span> owasp-security    <span class="dim">security</span>
+<span class="ok">✓</span> last30days        <span class="dim">research</span>
+<span class="ok">✓</span> humanizer         <span class="dim">writing</span>
+<span class="dim">  … 10 more</span>
+<span class="w">Installed 18 of 18.</span> <span class="dim">Restart Claude Code.</span></pre>
+  </div>
+</div>
+<div class="chips">
+  <div class="chip"><b style="background:var(--amber)"></b>workflow</div>
+  <div class="chip"><b style="background:var(--coral)"></b>design</div>
+  <div class="chip"><b style="background:var(--green)"></b>security</div>
+  <div class="chip"><b style="background:var(--blue)"></b>research</div>
+  <div class="chip"><b style="background:var(--lilac)"></b>writing</div>
+  <div class="chip"><b style="background:var(--sand)"></b>backend</div>
+</div>
+</body>
+</html>

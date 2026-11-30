@@ -1,0 +1,33 @@
+name: Plugin request
+description: Suggest a Claude Code plugin for the pack
+labels: ["plugin request"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Plugin repository
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [workflow, design, security, research, writing, backend]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What problem does it solve?
+      description: Who is it for, and why is it better than what's already in the pack?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The repo has a license file
+        - label: It has been updated in the last 3 months
+        - label: I looked at its hooks and MCP config (if any)

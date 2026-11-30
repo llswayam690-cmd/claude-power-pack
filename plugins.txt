@@ -1,0 +1,22 @@
+# name category
+# Read by install.ps1 and install.sh. Must match .claude-plugin/marketplace.json
+# (tests/validate.py fails CI if the two drift apart).
+claude-mem workflow
+taskmaster workflow
+andrej-karpathy-skills workflow
+ponytail workflow
+ui-ux-pro-max design
+impeccable design
+hallmark design
+taste-skill design
+diagram-design design
+frontend-design design
+superdesign design
+claude-security security
+owasp-security security
+audit security
+last30days research
+shark-skill research
+court-skill research
+humanizer writing
+firebase backend

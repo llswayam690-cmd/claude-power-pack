@@ -1,0 +1,31 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1" # weekly: catch upstream repos that disappear or rewrite history
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Manifest + pinned commits exist upstream
+        run: python3 tests/validate.py --online
+      - name: Installer syntax and dry run
+        run: |
+          bash -n install.sh
+          bash install.sh --include-backend --dry-run
+      - name: PowerShell installer dry run
+        shell: pwsh
+        run: ./install.ps1 -IncludeBackend -DryRun

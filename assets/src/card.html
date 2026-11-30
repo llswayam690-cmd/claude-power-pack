@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>card</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 800px; height: 520px; overflow: hidden; background: #100f0d; }
+  body { font-family: Inter, system-ui, sans-serif; color: #f4efe6; position: relative; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(520px 340px at 100% 0%, var(--tint), transparent 70%); }
+  .card { position: relative; height: 100%; padding: 52px 56px; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: center; font: 500 18px/1 "JetBrains Mono", monospace; color: #9a958c; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); margin-right: 12px; vertical-align: -1px; }
+  h2 { font: 400 92px/1 "Instrument Serif", serif; letter-spacing: -0.02em; margin-top: 40px; }
+  h2 em { font-style: italic; color: var(--c); }
+  p { color: #bdb7ac; font-size: 21px; line-height: 1.45; margin-top: 16px; max-width: 600px; }
+  ul { list-style: none; padding: 0; margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  li { font: 400 17px/1 "JetBrains Mono", monospace; padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid #2c2a26; color: #e2dccf; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="card">
+  <div class="top"><span><span class="dot"></span><span id="cat"></span></span><span id="count"></span></div>
+  <h2 id="title"></h2>
+  <p id="desc"></p>
+  <ul id="list"></ul>
+</div>
+<script>
+  const data = {
+    workflow: { c: "#e8b04b", t: "Work <em>smarter</em>", d: "Memory across sessions, task planning, and guardrails that keep Claude simple and careful.", p: ["claude-mem", "taskmaster", "karpathy-skills", "ponytail"] },
+    design:   { c: "#e07a5f", t: "Ship <em>taste</em>", d: "Design systems, art direction, critique and diagrams, so pages stop looking generated.", p: ["ui-ux-pro-max", "impeccable", "hallmark", "taste-skill", "diagram-design", "frontend-design", "superdesign"] },
+    security: { c: "#6fb58e", t: "Stay <em>safe</em>", d: "Agent-driven vulnerability scans, OWASP reviews and 13 one-command audits.", p: ["claude-security", "owasp-security", "audit"] },
+    research: { c: "#7aa7e0", t: "Think <em>harder</em>", d: "What people said in the last 30 days, plus a Shark Tank panel and a 12-Claude jury for your ideas.", p: ["last30days", "shark-skill", "court-skill"] },
+    writing:  { c: "#c49be0", t: "Sound <em>human</em>", d: "Rewrite AI-sounding text so it reads like you, without changing what it says.", p: ["humanizer"] },
+    backend:  { c: "#b8b2a7", t: "Build <em>backends</em>", d: "Opt-in. Firestore, auth, functions and hosting through the official Firebase MCP.", p: ["firebase"] },
+  };
+  const key = new URLSearchParams(location.search).get("c") || "design";
+  const d = data[key];
+  document.documentElement.style.setProperty("--c", d.c);
+  document.documentElement.style.setProperty("--tint", d.c + "26");
+  document.getElementById("cat").textContent = key;
+  document.getElementById("count").textContent = d.p.length + (d.p.length === 1 ? " plugin" : " plugins");
+  document.getElementById("title").innerHTML = d.t; // static strings defined above, no user input
+  document.getElementById("desc").textContent = d.d;
+  const ul = document.getElementById("list");
+  d.p.forEach(n => { const li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+</script>
+</body>
+</html>
