@@ -4,7 +4,7 @@
 
 [Install](#install) · [Ask Claude to install it](#install-by-asking-claude) · [What's inside](#whats-inside) · [How it works](#how-it-works) · [Security](SECURITY.md)
 
-[![validate](https://github.com/llswayam690-cmd/claude-power-pack/actions/workflows/validate.yml/badge.svg)](https://github.com/llswayam690-cmd/claude-power-pack/actions/workflows/validate.yml)
+[![validate](https://github.com/llswayam690-cmd/claude-power-pack/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/llswayam690-cmd/claude-power-pack/actions/workflows/validate.yml)
 ![plugins](https://img.shields.io/badge/plugins-19-e8b04b)
 ![pinned](https://img.shields.io/badge/every%20plugin-commit%20pinned-6fb58e)
 [![license](https://img.shields.io/badge/license-MIT-7aa7e0)](LICENSE)
