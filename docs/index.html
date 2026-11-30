@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Claude Code Plugins in One Install · Claude Power Pack</title>
+<meta name="description" content="Claude Power Pack installs 19 of the best Claude Code plugins, skills and MCP servers with one command: web design, frontend, UI/UX, security audits, OWASP reviews, memory, task planning and research. Free and open source.">
+<link rel="canonical" href="https://llswayam690-cmd.github.io/claude-power-pack/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#100f0d">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude Power Pack: the best Claude Code plugins in one install">
+<meta property="og:description" content="19 hand-picked Claude Code plugins for web design, security, research, writing and workflow. One command. Commit-pinned.">
+<meta property="og:url" content="https://llswayam690-cmd.github.io/claude-power-pack/">
+<meta property="og:image" content="https://llswayam690-cmd.github.io/claude-power-pack/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://llswayam690-cmd.github.io/claude-power-pack/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Claude Power Pack",
+  "description": "A commit-pinned Claude Code plugin marketplace that installs 19 of the best Claude Code plugins, skills and MCP servers with one command.",
+  "codeRepository": "https://github.com/llswayam690-cmd/claude-power-pack",
+  "programmingLanguage": ["PowerShell", "Shell", "Python"],
+  "license": "https://opensource.org/licenses/MIT",
+  "keywords": "Claude Code plugins, Claude skills, MCP servers, Claude Code for web development, Claude Code security",
+  "author": { "@type": "Person", "name": "llswayam690-cmd", "url": "https://github.com/llswayam690-cmd" }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #100f0d; --panel: #171613; --line: #2a2824; --paper: #f4efe6; --body: #cfc9be; --muted: #9a958c;
+    --amber: #e8b04b; --coral: #e07a5f; --green: #6fb58e; --blue: #7aa7e0; --lilac: #c49be0; --sand: #b8b2a7;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--body); font: 17px/1.6 var(--sans); }
+  a { color: var(--paper); text-underline-offset: 3px; text-decoration-color: #5a564f; }
+  a:hover { text-decoration-color: var(--amber); }
+  a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 28px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .mark { display: flex; align-items: center; gap: 10px; font: 500 15px/1 var(--mono); color: var(--muted); text-decoration: none; }
+  .mark i { width: 12px; height: 12px; background: var(--amber); transform: rotate(45deg); border-radius: 2px; display: block; }
+  .gh { font: 500 14px/1 var(--mono); padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; white-space: nowrap; }
+
+  .hero { padding: 56px 0 40px; }
+  h1 { font: 400 clamp(48px, 9vw, 104px)/0.98 var(--serif); color: var(--paper); letter-spacing: -0.02em; }
+  h1 em { color: var(--amber); }
+  .lede { font-size: clamp(18px, 2.2vw, 22px); max-width: 640px; margin-top: 24px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; font: 600 16px/1 var(--sans); text-decoration: none; }
+  .btn.primary { background: var(--amber); color: #1a1407; }
+  .btn.ghost { border: 1px solid var(--line); }
+
+  .term { margin-top: 48px; background: var(--panel); border: 1px solid #34312c; border-radius: 16px; overflow: hidden; }
+  .term .bar { display: flex; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .term .bar span { width: 11px; height: 11px; border-radius: 50%; background: #3a3732; }
+  pre { font: 400 15px/1.75 var(--mono); padding: 20px 22px; color: #d8d2c7; overflow-x: auto; }
+  .p { color: var(--amber); } .dim { color: #6f6a62; }
+
+  section { padding: 64px 0 0; }
+  h2 { font: 400 clamp(36px, 5vw, 56px)/1.05 var(--serif); color: var(--paper); letter-spacing: -0.01em; }
+  h2 + p { margin-top: 12px; max-width: 640px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 32px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h3 { display: flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); color: var(--muted); text-transform: lowercase; }
+  .card h3 b { width: 10px; height: 10px; border-radius: 50%; display: block; background: var(--c); }
+  .card .t { font: 400 34px/1.1 var(--serif); color: var(--paper); margin-top: 14px; }
+  .card .t em { color: var(--c); }
+  .card ul { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 10px; }
+  .card li { font-size: 15px; line-height: 1.5; }
+  .card li a { font: 500 14px/1.4 var(--mono); }
+
+  .faq { display: grid; gap: 12px; margin-top: 28px; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  summary { cursor: pointer; color: var(--paper); font-weight: 600; list-style-position: outside; }
+  details p { margin-top: 10px; }
+  code { font: 400 0.9em var(--mono); background: #23211d; padding: 2px 6px; border-radius: 6px; color: var(--paper); overflow-wrap: anywhere; }
+
+  footer { margin-top: 80px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 560px) {
+    .hero { padding-top: 32px; }
+    pre { font-size: 13px; }
+    .btn { flex: 1 1 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="mark" href="./"><i></i>claude-power-pack</a>
+    <a class="gh" href="https://github.com/llswayam690-cmd/claude-power-pack">GitHub →</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>The best Claude Code plugins.<br><em>One command.</em></h1>
+      <p class="lede">Claude Power Pack installs 19 hand-picked Claude Code plugins, skills and MCP servers for web design, security, research, writing and everyday workflow. Each one is pinned to a tested commit and installed straight from its author.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/llswayam690-cmd/claude-power-pack#install">Install the pack</a>
+        <a class="btn ghost" href="#whats-inside">See all 19 plugins</a>
+      </div>
+      <div class="term" aria-label="Install command">
+        <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+<pre><span class="dim"># inside Claude Code</span>
+<span class="p">/plugin</span> marketplace add llswayam690-cmd/claude-power-pack
+
+<span class="dim"># or paste this to Claude Code</span>
+Install all the plugins from https://github.com/llswayam690-cmd/claude-power-pack</pre>
+      </div>
+    </div>
+
+    <section id="whats-inside">
+      <h2>What's inside</h2>
+      <p>Six categories of Claude Code plugins. Install everything, or only the categories you need.</p>
+      <div class="grid">
+        <article class="card" style="--c: var(--coral)">
+          <h3><b></b>Design · 7 plugins</h3>
+          <p class="t">Claude plugins for <em>web design</em></p>
+          <ul>
+            <li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max</a>: UI/UX design systems, palettes, fonts and slides</li>
+            <li><a href="https://github.com/pbakaus/impeccable">impeccable</a>: critique, polish and animate a frontend</li>
+            <li><a href="https://github.com/Nutlope/hallmark">hallmark</a>: websites that don't look AI-generated</li>
+            <li><a href="https://github.com/Leonxlnx/taste-skill">taste-skill</a>: art direction for pages and dashboards</li>
+            <li><a href="https://github.com/cathrynlavery/diagram-design">diagram-design</a>: architecture and flow diagrams</li>
+            <li><a href="https://github.com/anthropics/claude-plugins-official">frontend-design</a>: official frontend design plugin</li>
+            <li><a href="https://github.com/superdesigndev/superdesign-skill">superdesign</a>: design on the Superdesign canvas</li>
+          </ul>
+        </article>
+        <article class="card" style="--c: var(--green)">
+          <h3><b></b>Security · 3 plugins</h3>
+          <p class="t">Claude Code <em>security</em> plugins</p>
+          <ul>
+            <li><a href="https://github.com/anthropics/claude-plugins-official">claude-security</a>: agents that find and patch vulnerabilities</li>
+            <li><a href="https://github.com/agamm/claude-code-owasp">owasp-security</a>: OWASP Top 10, ASVS and LLM security reviews</li>
+            <li><a href="https://github.com/soreavis/claude-audit-skills">audit</a>: 13 audits for security, dependencies, accessibility, SEO and deploys</li>
+          </ul>
+        </article>
+        <article class="card" style="--c: var(--amber)">
+          <h3><b></b>Workflow · 4 plugins</h3>
+          <p class="t">Memory and <em>planning</em></p>
+          <ul>
+            <li><a href="https://github.com/thedotmack/claude-mem">claude-mem</a>: memory across Claude Code sessions</li>
+            <li><a href="https://github.com/eyaltoledano/claude-task-master">taskmaster</a>: turn a PRD into tasks with dependencies</li>
+            <li><a href="https://github.com/multica-ai/andrej-karpathy-skills">andrej-karpathy-skills</a>: guidelines that cut LLM coding mistakes</li>
+            <li><a href="https://github.com/DietrichGebert/ponytail">ponytail</a>: the simplest solution that works</li>
+          </ul>
+        </article>
+        <article class="card" style="--c: var(--blue)">
+          <h3><b></b>Research · 3 plugins</h3>
+          <p class="t">Research and <em>ideas</em></p>
+          <ul>
+            <li><a href="https://github.com/mvanhorn/last30days-skill">last30days</a>: what people said about a topic in the last 30 days</li>
+            <li><a href="https://github.com/alexyc9381/shark-skill">shark-skill</a>: pitch an idea to five skeptical investors</li>
+            <li><a href="https://github.com/alexyc9381/court-skill">court-skill</a>: put an idea on trial before a 12-Claude jury</li>
+          </ul>
+        </article>
+        <article class="card" style="--c: var(--lilac)">
+          <h3><b></b>Writing · 1 plugin</h3>
+          <p class="t">Sound <em>human</em></p>
+          <ul>
+            <li><a href="https://github.com/blader/humanizer">humanizer</a>: rewrite AI-sounding text so it reads like you</li>
+          </ul>
+        </article>
+        <article class="card" style="--c: var(--sand)">
+          <h3><b></b>Backend · opt-in</h3>
+          <p class="t">Build <em>backends</em></p>
+          <ul>
+            <li><a href="https://github.com/anthropics/claude-plugins-official">firebase</a>: official Firebase MCP for Firestore, auth and hosting</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>What are the best Claude Code plugins?</summary>
+          <p>It depends on your work, but a strong starter set covers memory (claude-mem), task planning (taskmaster), frontend and UI design (impeccable, ui-ux-pro-max, hallmark), security (claude-security, owasp-security, audit) and research (last30days). Claude Power Pack installs all of them, and more, with one command.</p>
+        </details>
+        <details>
+          <summary>Which Claude plugins are best for building websites?</summary>
+          <p>For web development, the design category is the one to start with: ui-ux-pro-max for design systems, impeccable for critique and polish, hallmark and taste-skill for pages that don't look generated, and frontend-design from Anthropic. Add the audit plugin to check accessibility, SEO and responsive layouts before you ship.</p>
+        </details>
+        <details>
+          <summary>How do I install Claude Code plugins?</summary>
+          <p>In Claude Code, run <code>/plugin marketplace add llswayam690-cmd/claude-power-pack</code>, then pick plugins from <code>/plugin</code>. Or clone the repo and run <code>install.ps1</code> on Windows or <code>./install.sh</code> on macOS and Linux to install them all.</p>
+        </details>
+        <details>
+          <summary>Do these plugins work in the Claude app or claude.ai?</summary>
+          <p>No. Plugins work in Claude Code: the terminal app, the VS Code and JetBrains extensions, and the Code tab of the Claude desktop app.</p>
+        </details>
+        <details>
+          <summary>Is it safe to install?</summary>
+          <p>Plugins run code from their authors on your machine, so install only what you need. Every plugin in the pack is pinned to a reviewed commit, so an upstream change can't reach you until it has been checked. Read the <a href="https://github.com/llswayam690-cmd/claude-power-pack/blob/main/SECURITY.md">security notes</a> for details.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Free and open source under the MIT license. Every plugin belongs to its author.</span>
+    <span>Not affiliated with or endorsed by Anthropic.</span>
+  </footer>
+</div>
+</body>
+</html>

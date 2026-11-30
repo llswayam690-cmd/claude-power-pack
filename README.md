@@ -1,6 +1,6 @@
 # Claude Power Pack
 
-**Nineteen hand-picked Claude Code plugins. One command. Pinned, credited, and installed straight from their authors.**
+**The best Claude Code plugins, skills and MCP servers in one install. Nineteen hand-picked plugins. One command. Pinned, credited, and installed straight from their authors.**
 
 [Install](#install) · [Ask Claude to install it](#install-by-asking-claude) · [What's inside](#whats-inside) · [How it works](#how-it-works) · [Security](SECURITY.md)
 
@@ -21,6 +21,13 @@ Claude Power Pack does that work once. It's a plugin marketplace that points to 
 - **Pinned, not floating.** Every plugin is locked to a full commit SHA. An upstream force-push or a compromised release doesn't reach you until a maintainer reviews it and bumps the pin.
 - **Credited, not copied.** Plugins come from their original repos. No stale forks, no license problems.
 - **Checked in CI.** Every PR and a weekly job confirm that each pin still exists upstream and nothing points anywhere unexpected.
+
+## Who it's for
+
+- **Web developers** who want the best Claude Code plugins for building websites: frontend design skills, UI/UX design systems and diagrams that keep pages from looking AI-generated.
+- **Teams shipping to production** who need Claude Code security plugins: OWASP reviews, vulnerability scans, and audits for accessibility, SEO, dependencies and deployment.
+- **Anyone new to Claude Code** who wants a solid starter set of Claude skills and MCP servers without hunting through dozens of repos.
+- **Founders and makers** who want Claude to research a topic, stress-test an idea or rewrite AI-sounding text.
 
 ## What's inside
 
