@@ -45,7 +45,27 @@
   }
   * { box-sizing: border-box; margin: 0; }
   html { -webkit-text-size-adjust: 100%; }
-  body { background: var(--bg); color: var(--body); font: 17px/1.6 var(--sans); }
+  body {
+    color: var(--body); font: 17px/1.6 var(--sans);
+    background:
+      radial-gradient(900px 560px at 88% -4%, rgba(232,176,75,.13), transparent 62%),
+      radial-gradient(760px 520px at -8% 46%, rgba(224,122,95,.09), transparent 62%),
+      radial-gradient(800px 600px at 100% 92%, rgba(122,167,224,.06), transparent 65%),
+      var(--bg);
+    background-attachment: fixed;
+    position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px; opacity: .32;
+    -webkit-mask-image: radial-gradient(900px 620px at 30% 22%, #000 25%, transparent 78%);
+            mask-image: radial-gradient(900px 620px at 30% 22%, #000 25%, transparent 78%);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; font: 500 14px/1 var(--mono); padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; color: #d8d2c7; background: rgba(255,255,255,.02); text-decoration: none; }
+  .chip b { width: 8px; height: 8px; border-radius: 50%; display: block; }
+  .chip:hover { border-color: #46423b; }
   a { color: var(--paper); text-underline-offset: 3px; text-decoration-color: #5a564f; }
   a:hover { text-decoration-color: var(--amber); }
   a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
@@ -57,7 +77,7 @@
   .gh { font: 500 14px/1 var(--mono); padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; white-space: nowrap; }
 
   .hero { padding: 56px 0 40px; }
-  h1 { font: 400 clamp(48px, 9vw, 104px)/0.98 var(--serif); color: var(--paper); letter-spacing: -0.02em; }
+  h1 { font: 400 clamp(46px, 6.2vw, 84px)/0.98 var(--serif); color: var(--paper); letter-spacing: -0.02em; }
   h1 em { color: var(--amber); }
   .lede { font-size: clamp(18px, 2.2vw, 22px); max-width: 640px; margin-top: 24px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -65,18 +85,28 @@
   .btn.primary { background: var(--amber); color: #1a1407; }
   .btn.ghost { border: 1px solid var(--line); }
 
-  .term { margin-top: 48px; background: var(--panel); border: 1px solid #34312c; border-radius: 16px; overflow: hidden; }
-  .term .bar { display: flex; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .term {
+    background: rgba(23,22,19,.92); border: 1px solid #34312c; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset;
+  }
+  .term .bar { display: flex; gap: 8px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
   .term .bar span { width: 11px; height: 11px; border-radius: 50%; background: #3a3732; }
-  pre { font: 400 15px/1.75 var(--mono); padding: 20px 22px; color: #d8d2c7; overflow-x: auto; }
-  .p { color: var(--amber); } .dim { color: #6f6a62; }
+  .term .bar small { margin-left: 10px; font: 400 13px/1 var(--mono); color: var(--muted); }
+  pre { font: 400 15px/1.8 var(--mono); padding: 20px 22px 24px; color: #d8d2c7; overflow-x: auto; }
+  .p { color: var(--amber); } .ok { color: var(--green); } .dim { color: #8f8a80; } .w { color: var(--paper); }
+  .install { margin-top: 56px; }
 
   section { padding: 64px 0 0; }
   h2 { font: 400 clamp(36px, 5vw, 56px)/1.05 var(--serif); color: var(--paper); letter-spacing: -0.01em; }
   h2 + p { margin-top: 12px; max-width: 640px; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 32px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card {
+    position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+    background: radial-gradient(420px 280px at 100% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), rgba(16,15,13,.9);
+  }
+  .card li a { padding: 2px 0; }
   .card h3 { display: flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); color: var(--muted); text-transform: lowercase; }
   .card h3 b { width: 10px; height: 10px; border-radius: 50%; display: block; background: var(--c); }
   .card .t { font: 400 34px/1.1 var(--serif); color: var(--paper); margin-top: 14px; }
@@ -93,6 +123,7 @@
 
   footer { margin-top: 80px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
   @media (max-width: 560px) {
     .hero { padding-top: 32px; }
     pre { font-size: 13px; }
@@ -109,18 +140,45 @@
 
   <main>
     <div class="hero">
-      <h1>The best Claude Code plugins.<br><em>One command.</em></h1>
-      <p class="lede">Claude Power Pack installs 19 hand-picked Claude Code plugins, skills and MCP servers for web design, security, research, writing and everyday workflow. Each one is pinned to a tested commit and installed straight from its author.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/llswayam690-cmd/claude-power-pack#install">Install the pack</a>
-        <a class="btn ghost" href="#whats-inside">See all 19 plugins</a>
+      <div class="hero-grid">
+        <div>
+          <h1>The best Claude Code plugins.<br><em>One command.</em></h1>
+          <p class="lede">Claude Power Pack installs 19 hand-picked Claude Code plugins, skills and MCP servers for web design, security, research, writing and everyday workflow. Each one is pinned to a tested commit and installed straight from its author.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/llswayam690-cmd/claude-power-pack#install">Install the pack</a>
+            <a class="btn ghost" href="#whats-inside">See all 19 plugins</a>
+          </div>
+        </div>
+        <div class="term" role="img" aria-label="Terminal showing the install script adding 18 plugins">
+          <div class="bar" aria-hidden="true"><span></span><span></span><span></span><small>~/claude-power-pack</small></div>
+<pre aria-hidden="true"><span class="p">$</span> <span class="w">./install.sh</span>
+<span class="dim">  adding marketplace claude-power-pack</span>
+<span class="ok">✓</span> claude-mem        <span class="dim">workflow</span>
+<span class="ok">✓</span> taskmaster        <span class="dim">workflow</span>
+<span class="ok">✓</span> impeccable        <span class="dim">design</span>
+<span class="ok">✓</span> ui-ux-pro-max     <span class="dim">design</span>
+<span class="ok">✓</span> claude-security   <span class="dim">security</span>
+<span class="ok">✓</span> owasp-security    <span class="dim">security</span>
+<span class="ok">✓</span> last30days        <span class="dim">research</span>
+<span class="ok">✓</span> humanizer         <span class="dim">writing</span>
+<span class="dim">  … 10 more</span>
+<span class="w">Installed 18 of 18.</span> <span class="dim">Restart Claude Code.</span></pre>
+        </div>
       </div>
-      <div class="term" aria-label="Install command">
-        <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <nav class="chips" aria-label="Plugin categories">
+        <a class="chip" href="#workflow"><b style="background:var(--amber)"></b>workflow</a>
+        <a class="chip" href="#design"><b style="background:var(--coral)"></b>design</a>
+        <a class="chip" href="#security"><b style="background:var(--green)"></b>security</a>
+        <a class="chip" href="#research"><b style="background:var(--blue)"></b>research</a>
+        <a class="chip" href="#writing"><b style="background:var(--lilac)"></b>writing</a>
+        <a class="chip" href="#backend"><b style="background:var(--sand)"></b>backend</a>
+      </nav>
+      <div class="term install" aria-label="Install command">
+        <div class="bar" aria-hidden="true"><span></span><span></span><span></span><small>claude code</small></div>
 <pre><span class="dim"># inside Claude Code</span>
 <span class="p">/plugin</span> marketplace add llswayam690-cmd/claude-power-pack
 
-<span class="dim"># or paste this to Claude Code</span>
+<span class="dim"># or just ask Claude Code</span>
 Install all the plugins from https://github.com/llswayam690-cmd/claude-power-pack</pre>
       </div>
     </div>
@@ -129,7 +187,7 @@ Install all the plugins from https://github.com/llswayam690-cmd/claude-power-pac
       <h2>What's inside</h2>
       <p>Six categories of Claude Code plugins. Install everything, or only the categories you need.</p>
       <div class="grid">
-        <article class="card" style="--c: var(--coral)">
+        <article class="card" id="design" style="--c: var(--coral)">
           <h3><b></b>Design · 7 plugins</h3>
           <p class="t">Claude plugins for <em>web design</em></p>
           <ul>
@@ -142,7 +200,7 @@ Install all the plugins from https://github.com/llswayam690-cmd/claude-power-pac
             <li><a href="https://github.com/superdesigndev/superdesign-skill">superdesign</a>: design on the Superdesign canvas</li>
           </ul>
         </article>
-        <article class="card" style="--c: var(--green)">
+        <article class="card" id="security" style="--c: var(--green)">
           <h3><b></b>Security · 3 plugins</h3>
           <p class="t">Claude Code <em>security</em> plugins</p>
           <ul>
@@ -151,7 +209,7 @@ Install all the plugins from https://github.com/llswayam690-cmd/claude-power-pac
             <li><a href="https://github.com/soreavis/claude-audit-skills">audit</a>: 13 audits for security, dependencies, accessibility, SEO and deploys</li>
           </ul>
         </article>
-        <article class="card" style="--c: var(--amber)">
+        <article class="card" id="workflow" style="--c: var(--amber)">
           <h3><b></b>Workflow · 4 plugins</h3>
           <p class="t">Memory and <em>planning</em></p>
           <ul>
@@ -161,7 +219,7 @@ Install all the plugins from https://github.com/llswayam690-cmd/claude-power-pac
             <li><a href="https://github.com/DietrichGebert/ponytail">ponytail</a>: the simplest solution that works</li>
           </ul>
         </article>
-        <article class="card" style="--c: var(--blue)">
+        <article class="card" id="research" style="--c: var(--blue)">
           <h3><b></b>Research · 3 plugins</h3>
           <p class="t">Research and <em>ideas</em></p>
           <ul>
@@ -170,14 +228,14 @@ Install all the plugins from https://github.com/llswayam690-cmd/claude-power-pac
             <li><a href="https://github.com/alexyc9381/court-skill">court-skill</a>: put an idea on trial before a 12-Claude jury</li>
           </ul>
         </article>
-        <article class="card" style="--c: var(--lilac)">
+        <article class="card" id="writing" style="--c: var(--lilac)">
           <h3><b></b>Writing · 1 plugin</h3>
           <p class="t">Sound <em>human</em></p>
           <ul>
             <li><a href="https://github.com/blader/humanizer">humanizer</a>: rewrite AI-sounding text so it reads like you</li>
           </ul>
         </article>
-        <article class="card" style="--c: var(--sand)">
+        <article class="card" id="backend" style="--c: var(--sand)">
           <h3><b></b>Backend · opt-in</h3>
           <p class="t">Build <em>backends</em></p>
           <ul>
